@@ -26,7 +26,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ stats }) => {
   ];
 
   const kpis = [
-    { label: 'Total Components', value: stats.total, icon: TrendingUp, color: 'text-blue-600', bg: 'bg-blue-50' },
+    { label: 'Total Components', value: stats.total, icon: TrendingUp, color: 'text-brand', bg: 'bg-brand-light' },
     { label: 'High Risk Parts', value: stats.highRisk, icon: AlertCircle, color: 'text-red-600', bg: 'bg-red-50' },
     { label: 'Total Changes', value: stats.added + stats.deleted + stats.modified, icon: CheckCircle2, color: 'text-green-600', bg: 'bg-green-50' },
     { label: 'Revision Match', value: '92%', icon: MinusCircle, color: 'text-amber-600', bg: 'bg-amber-50' },
@@ -88,8 +88,8 @@ export const Dashboard: React.FC<DashboardProps> = ({ stats }) => {
                   cursor={{ fill: '#f8fafc' }}
                   contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }}
                 />
-                <Bar dataKey="total" fill="#3b82f6" radius={[4, 4, 0, 0]} />
-                <Bar dataKey="changes" fill="#eab308" radius={[4, 4, 0, 0]} />
+        <Bar dataKey="total" fill="#F37321" radius={[4, 4, 0, 0]} />
+        <Bar dataKey="changes" fill="#111111" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>

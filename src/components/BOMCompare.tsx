@@ -105,7 +105,7 @@ export const BOMCompare: React.FC = () => {
         <div className="flex justify-center">
           <button 
             onClick={handleCompare}
-            className="bg-blue-600 text-white px-8 py-4 rounded-2xl font-bold shadow-lg shadow-blue-200 hover:bg-blue-700 hover:-translate-y-0.5 transition-all flex items-center gap-2"
+            className="bg-brand text-white px-8 py-4 rounded-2xl font-bold shadow-lg shadow-brand/20 hover:bg-brand-dark hover:-translate-y-0.5 transition-all flex items-center gap-2"
           >
             Run Comparison
             <ArrowRight className="w-5 h-5" />
@@ -150,7 +150,7 @@ export const BOMCompare: React.FC = () => {
               </button>
               <button 
                 onClick={() => setResults(null)}
-                className="px-4 py-2.5 text-sm font-semibold text-blue-600 bg-blue-50 rounded-xl hover:bg-blue-100 transition-colors"
+                className="px-4 py-2.5 text-sm font-semibold text-brand bg-brand-light rounded-xl hover:bg-brand-light/70 transition-colors"
               >
                 Reset
               </button>

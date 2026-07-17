@@ -5,13 +5,18 @@
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Outfit", var(--font-sans);
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-brand: #F37321;
+  --color-brand-dark: #D65A0F;
+  --color-brand-light: #FFEDE1;
+  --color-aerospace: #111111;
 }
 
 @layer base {
   body {
-    @apply font-sans;
+    @apply font-sans bg-white;
   }
   h1, h2, h3, h4 {
-    @apply font-display tracking-tight;
+    @apply font-display tracking-tight text-aerospace;
   }
 }

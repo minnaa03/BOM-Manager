@@ -42,34 +42,43 @@ export const RiskAnalysis: React.FC<RiskAnalysisProps> = ({ items }) => {
     }
   };
 
+  const getRiskLabel = (status: string) => {
+    switch (status) {
+      case 'high': return '높음';
+      case 'medium': return '중간';
+      case 'low': return '낮음';
+      default: return '미확인';
+    }
+  };
+
   return (
     <div className="space-y-6">
-      <div className="bg-blue-600 rounded-3xl p-8 text-white relative overflow-hidden shadow-xl shadow-blue-100">
+      <div className="bg-brand rounded-3xl p-8 text-white relative overflow-hidden shadow-xl shadow-brand/10">
         <div className="relative z-10">
-          <h2 className="text-2xl font-bold mb-2">AI Part Risk Analysis</h2>
-          <p className="text-blue-100 max-w-2xl text-sm leading-relaxed">
-            Automatically detect end-of-life (EOL), non-recommended for new design (NRND), and obsolescence risks using Gemini AI.
-            We analyze manufacturer status and industry trends for your BOM components.
+          <h2 className="text-2xl font-bold mb-2">AI 부품 리스크 분석</h2>
+          <p className="text-brand-light/80 max-w-2xl text-sm leading-relaxed">
+            Gemini AI를 사용하여 단종(EOL), 신규 설계 비권장(NRND) 및 부품 수명 주기 리스크를 자동으로 감지합니다.
+            제조사 상태 및 업계 트렌드를 분석하여 BOM 부품의 위험도를 평가합니다.
           </p>
           <button 
             onClick={handleAnalyze}
             disabled={analyzing || items.length === 0}
-            className="mt-6 bg-white text-blue-600 px-6 py-3 rounded-xl font-bold hover:bg-blue-50 disabled:opacity-50 transition-all flex items-center gap-2 shadow-sm"
+            className="mt-6 bg-white text-brand px-6 py-3 rounded-xl font-bold hover:bg-brand-light transition-all flex items-center gap-2 shadow-sm"
           >
             {analyzing ? (
               <>
-                <div className="w-4 h-4 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" />
-                Analyzing {items.length} parts...
+                <div className="w-4 h-4 border-2 border-brand border-t-transparent rounded-full animate-spin" />
+                {items.length}개 부품 분석 중...
               </>
             ) : (
               <>
                 <ShieldAlert className="w-5 h-5" />
-                Start Risk Scan
+                리스크 스캔 시작
               </>
             )}
           </button>
         </div>
-        <AlertTriangle className="absolute -right-8 -bottom-8 w-64 h-64 text-blue-500 opacity-20 rotate-12" />
+        <AlertTriangle className="absolute -right-8 -bottom-8 w-64 h-64 text-white opacity-10 rotate-12" />
       </div>
 
       {error && (
@@ -93,7 +102,7 @@ export const RiskAnalysis: React.FC<RiskAnalysisProps> = ({ items }) => {
                   <CheckCircle className="w-5 h-5" />
                 )}
               </div>
-              <h4 className="text-sm font-bold capitalize mb-1">{res.riskStatus} Risk</h4>
+              <h4 className="text-sm font-bold capitalize mb-1">리스크: {getRiskLabel(res.riskStatus)}</h4>
               <p className="text-xs leading-relaxed opacity-90">{res.reason}</p>
             </div>
           ))}
@@ -105,8 +114,8 @@ export const RiskAnalysis: React.FC<RiskAnalysisProps> = ({ items }) => {
           <div className="w-16 h-16 bg-slate-100 rounded-2xl flex items-center justify-center mb-4">
             <Search className="w-8 h-8" />
           </div>
-          <p className="font-medium">No scan results yet</p>
-          <p className="text-sm">Upload a BOM and click "Start Risk Scan" to begin analysis.</p>
+          <p className="font-medium">분석 결과가 없습니다</p>
+          <p className="text-sm">BOM을 업로드하고 "리스크 스캔 시작"을 클릭하여 분석을 시작하세요.</p>
         </div>
       )}
     </div>

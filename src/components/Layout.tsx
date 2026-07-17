@@ -23,26 +23,26 @@ export const Layout: React.FC<LayoutProps> = ({ children, activeTab, setActiveTa
   return (
     <div className="flex h-screen bg-slate-50 text-slate-900 font-sans">
       {/* Sidebar */}
-      <aside className="w-64 bg-white border-r border-slate-200 flex flex-col">
-        <div className="p-6 border-b border-slate-100">
-          <div className="flex items-center gap-2 mb-1">
-            <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
-              <FileSpreadsheet className="text-white w-5 h-5" />
+      <aside className="w-64 bg-slate-900 text-white flex flex-col shadow-2xl">
+        <div className="p-6 border-b border-slate-800">
+          <div className="flex items-center gap-3 mb-1">
+            <div className="w-10 h-10 bg-brand rounded-xl flex items-center justify-center shadow-lg shadow-brand/20">
+              <FileSpreadsheet className="text-white w-6 h-6" />
             </div>
-            <h1 className="font-bold text-xl tracking-tight">BOM Manager</h1>
+            <h1 className="font-bold text-xl tracking-tight text-white">BOM Manager</h1>
           </div>
-          <p className="text-xs text-slate-500 font-medium uppercase tracking-wider">Hanwha Aerospace LS</p>
+          <p className="text-[10px] text-slate-400 font-bold uppercase tracking-[0.2em] mt-2">Hanwha Aerospace LS</p>
         </div>
 
-        <nav className="flex-1 p-4 space-y-1">
+        <nav className="flex-1 p-4 space-y-1 mt-4">
           {navItems.map((item) => (
             <button
               key={item.id}
               onClick={() => setActiveTab(item.id)}
-              className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all ${
+              className={`w-full flex items-center gap-3 px-4 py-3.5 rounded-xl text-sm font-semibold transition-all ${
                 activeTab === item.id
-                  ? 'bg-blue-50 text-blue-600 shadow-sm'
-                  : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+                  ? 'bg-brand text-white shadow-lg shadow-brand/30'
+                  : 'text-slate-400 hover:bg-slate-800 hover:text-white'
               }`}
             >
               <item.icon className="w-4 h-4" />
@@ -51,14 +51,14 @@ export const Layout: React.FC<LayoutProps> = ({ children, activeTab, setActiveTa
           ))}
         </nav>
 
-        <div className="p-4 border-t border-slate-100">
-          <div className="flex items-center gap-3 px-4 py-3 mb-2">
-            <div className="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center text-xs font-bold text-slate-600">
+        <div className="p-4 border-t border-slate-800">
+          <div className="flex items-center gap-3 px-4 py-3 mb-4 bg-slate-800/50 rounded-2xl">
+            <div className="w-8 h-8 rounded-full bg-brand flex items-center justify-center text-xs font-bold text-white shadow-sm">
               {user?.displayName?.[0] || user?.email?.[0] || 'U'}
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-medium text-slate-900 truncate">{user?.displayName || 'Developer'}</p>
-              <p className="text-xs text-slate-500 truncate">{user?.email}</p>
+              <p className="text-sm font-bold text-white truncate">{user?.displayName || 'Developer'}</p>
+              <p className="text-[10px] text-slate-500 truncate uppercase tracking-wider">{user?.email}</p>
             </div>
           </div>
           {isMock && (
