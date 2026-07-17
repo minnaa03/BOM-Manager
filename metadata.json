@@ -1,0 +1,6 @@
+{
+  "name": "BOM & Part Risk Manager",
+  "description": "AI-powered BOM management and part risk analysis platform for HW developers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
